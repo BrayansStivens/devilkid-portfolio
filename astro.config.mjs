@@ -5,7 +5,7 @@ import sitemap from '@astrojs/sitemap';
 // SITE_BASE lets the same build run under a sub-path (GitHub Pages review copy)
 // or at the root of his own domain.
 const base = process.env.SITE_BASE ?? '/';
-const site = process.env.SITE_URL ?? 'https://devilkid.net';
+const site = process.env.SITE_URL ?? 'https://www.devilkid.net';
 
 export default defineConfig({
   site,
