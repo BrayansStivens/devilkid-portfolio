@@ -40,6 +40,11 @@ y referenciarlo en el archivo de datos.
 
 ## Despliegue
 
-`SITE_URL` y `SITE_BASE` controlan el dominio y la subruta. El workflow de
-`.github/workflows/deploy.yml` publica en GitHub Pages; en su dominio propio
-basta con `pnpm build` (sin `SITE_BASE`) y subir `dist/`.
+- **Revisión:** cada push a `main` publica en GitHub Pages (con `noindex`).
+- **Producción (www.devilkid.net, hosting compartido de Namecheap):** cada push
+  a `main` construye el sitio y lo deja en la rama `production`. En cPanel →
+  *Git™ Version Control* se clona esa rama una vez y luego basta con
+  *Pull or Deploy → Update from Remote* y *Deploy HEAD Commit*;
+  `deploy/cpanel.yml` copia los archivos a `public_html`.
+- Los security headers viven en `public/.htaccess` (Apache/LiteSpeed) y
+  `public/_headers` (Netlify/Cloudflare).

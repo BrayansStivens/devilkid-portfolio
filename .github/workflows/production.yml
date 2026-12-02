@@ -1,0 +1,43 @@
+# Production build for www.devilkid.net (Namecheap shared hosting).
+# Publishes the built site to the `production` branch; cPanel's Git Version
+# Control pulls that branch and .cpanel.yml copies it into public_html.
+name: Build production branch
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: production
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+        env:
+          SITE_URL: https://www.devilkid.net
+          SITE_BASE: /
+      - name: Add the cPanel deploy recipe
+        run: cp deploy/cpanel.yml dist/.cpanel.yml
+      - name: Push dist to the production branch
+        run: |
+          cd dist
+          git init -q -b production
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Build ${GITHUB_SHA::7}"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" production
