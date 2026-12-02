@@ -1,5 +1,5 @@
-# Review build on GitHub Pages. When the site moves to his own domain, drop
-# SITE_BASE (or point SITE_URL at the domain) and deploy dist/ to that host.
+# GitHub Pages. On brayansstivens.github.io/devilkid-portfolio it is a review
+# copy (noindex); with the custom domain www.devilkid.net it is production.
 name: Deploy to GitHub Pages
 
 on:
@@ -33,7 +33,7 @@ jobs:
         env:
           SITE_URL: ${{ steps.pages.outputs.origin }}
           SITE_BASE: ${{ steps.pages.outputs.base_path }}/
-          SITE_NOINDEX: '1'
+          SITE_NOINDEX: ${{ steps.pages.outputs.base_path != '' && '1' || '' }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

@@ -40,11 +40,22 @@ y referenciarlo en el archivo de datos.
 
 ## Despliegue
 
-- **Revisión:** cada push a `main` publica en GitHub Pages (con `noindex`).
-- **Producción (www.devilkid.net, hosting compartido de Namecheap):** cada push
-  a `main` construye el sitio y lo deja en la rama `production`. En cPanel →
-  *Git™ Version Control* se clona esa rama una vez y luego basta con
-  *Pull or Deploy → Update from Remote* y *Deploy HEAD Commit*;
-  `deploy/cpanel.yml` copia los archivos a `public_html`.
-- Los security headers viven en `public/.htaccess` (Apache/LiteSpeed) y
-  `public/_headers` (Netlify/Cloudflare).
+GitHub Pages, con cada push a `main` (`.github/workflows/deploy.yml`).
+
+- Mientras viva en `brayansstivens.github.io/devilkid-portfolio` es una copia de
+  revisión con `noindex`.
+- Con el dominio propio `www.devilkid.net` configurado en Pages, el mismo
+  workflow genera la versión indexable (canonical, sitemap y robots a www).
+- Pages no permite headers HTTP: la CSP y la Referrer-Policy van en `<meta>`.
+  `public/_headers` queda listo por si algún día se pone Cloudflare o Netlify
+  delante.
+
+DNS en Namecheap cuando termine la transferencia:
+
+| Tipo | Host | Valor |
+| --- | --- | --- |
+| CNAME | www | brayansstivens.github.io. |
+| A | @ | 185.199.108.153 |
+| A | @ | 185.199.109.153 |
+| A | @ | 185.199.110.153 |
+| A | @ | 185.199.111.153 |

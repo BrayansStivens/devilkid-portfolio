@@ -82,6 +82,11 @@ const vars = [
     <meta name="description" content={desc} />
     <meta name="theme-color" content="#060608" />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self'; frame-src https://player.vimeo.com https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests"
+    />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
     <link rel="canonical" href={canonical} />
     <link rel="alternate" hreflang="en" href={new URL(route('en', slug), Astro.site).href} />
     <link rel="alternate" hreflang="es" href={new URL(route('es', slug), Astro.site).href} />
