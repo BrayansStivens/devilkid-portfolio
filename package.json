@@ -15,6 +15,7 @@
     "astro": "astro"
   },
   "dependencies": {
+    "@astrojs/sitemap": "^3.7.6",
     "@fontsource/manufacturing-consent": "^5.3.0",
     "@fontsource/michroma": "^5.3.0",
     "@fontsource/unifrakturcook": "^5.3.0",

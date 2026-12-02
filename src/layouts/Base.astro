@@ -21,21 +21,49 @@ const { lang, page, title, description, bare = false } = Astro.props;
 const s = t(lang);
 const slug = page === 'home' ? '' : page;
 const fullTitle = title ? `${title} — ${site.name}` : `${site.name} — ${s.roles.join(' | ')}`;
-const desc = description ?? s.metaDescription;
+const desc = description ?? (page === 'home' ? s.metaDescription : s.pageDescriptions[page]);
 const canonical = new URL(route(lang, slug), Astro.site).href;
 // Review builds (GitHub Pages) stay out of search results so they never compete
 // with his real domain.
 const noindex = Boolean(process.env.SITE_NOINDEX);
+const home = new URL(route('en'), Astro.site).href;
 const person = {
   '@context': 'https://schema.org',
-  '@type': 'Person',
-  name: site.person,
-  alternateName: site.name,
-  url: new URL(route('en'), Astro.site).href,
-  image: new URL(asset('og.jpg'), Astro.site).href,
-  jobTitle: t('en').roles.join(', '),
-  address: { '@type': 'PostalAddress', addressLocality: 'Bello', addressRegion: 'Antioquia', addressCountry: 'CO' },
-  sameAs: site.socials.map((x) => x.href),
+  '@graph': [
+    {
+      '@type': 'Person',
+      '@id': `${home}#person`,
+      name: site.person,
+      alternateName: site.name,
+      url: home,
+      image: new URL(asset('og.jpg'), Astro.site).href,
+      jobTitle: t('en').roles.join(', '),
+      description: t('en').metaDescription,
+      knowsAbout: ['Fashion design', 'Graphic design', 'Illustration', 'Airbrush art', 'Lettering', 'Logotype design', '3D design', 'Motion graphics', 'Branding'],
+      knowsLanguage: ['es', 'en'],
+      alumniOf: { '@type': 'EducationalOrganization', name: 'CESDE' },
+      address: { '@type': 'PostalAddress', addressLocality: 'Bello', addressRegion: 'Antioquia', addressCountry: 'CO' },
+      email: `mailto:${site.email}`,
+      sameAs: site.socials.map((x) => x.href),
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${home}#site`,
+      url: home,
+      name: site.name,
+      inLanguage: ['en', 'es'],
+      publisher: { '@id': `${home}#person` },
+    },
+    {
+      '@type': page === 'aboutme' ? 'ProfilePage' : page === 'home' ? 'WebPage' : 'CollectionPage',
+      url: canonical,
+      name: fullTitle,
+      description: desc,
+      inLanguage: lang,
+      isPartOf: { '@id': `${home}#site` },
+      about: { '@id': `${home}#person` },
+    },
+  ],
 };
 const vars = [
   `--tex-monogram:url(${asset('ui/monogram.png')})`,
@@ -57,6 +85,11 @@ const vars = [
     <link rel="canonical" href={canonical} />
     <link rel="alternate" hreflang="en" href={new URL(route('en', slug), Astro.site).href} />
     <link rel="alternate" hreflang="es" href={new URL(route('es', slug), Astro.site).href} />
+    <link rel="alternate" hreflang="x-default" href={new URL(route('en', slug), Astro.site).href} />
+    <link rel="sitemap" href={asset('sitemap-index.xml')} />
+    <meta name="author" content={`${site.person} (${site.name})`} />
+    <meta property="og:locale" content={lang === 'es' ? 'es_CO' : 'en_US'} />
+    <meta property="og:locale:alternate" content={lang === 'es' ? 'en_US' : 'es_CO'} />
     <link rel="icon" type="image/png" sizes="32x32" href={asset('favicon-32.png')} />
     <link rel="apple-touch-icon" href={asset('apple-touch-icon.png')} />
     <meta property="og:type" content="website" />

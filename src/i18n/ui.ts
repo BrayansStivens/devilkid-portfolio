@@ -4,6 +4,13 @@ const en = {
   metaDescription:
     'Devil Kid — Juan José Díaz. Fashion designer, graphic designer, illustrator and 3D artist from Bello, Colombia.',
   roles: ['Fashion Designer', 'Graphic Designer', 'Illustrator', '3D Artist'],
+  pageDescriptions: {
+    fashion: 'Fashion design by Devil Kid (Juan José Díaz): hoodies, tees, jackets, sneakers, boots and leather bags for brands like Lugó Lugó and Delirium.',
+    art: 'Airbrush-style illustration plates by Devil Kid: chrome lettering, devils, cowboys and Y2K iconography.',
+    visuals: 'Music visualizers and motion pieces by Devil Kid for artists and brands, 2024–2025.',
+    typography: 'Custom logotypes and lettering by Devil Kid for clothing brands, esports teams and creators, viewable in 3D chrome.',
+    aboutme: 'About Devil Kid (Juan José Díaz), multidisciplinary designer from Bello, Colombia: clients, experience and contact.',
+  },
   nav: { home: 'Home', fashion: 'Fashion', art: 'Art', visuals: 'Visuals', typography: 'Typography', aboutme: 'About Me' },
   dock: { home: 'Home', fashion: 'Fashion', art: 'Art', visuals: 'Visuals', typography: 'Type', aboutme: 'About', whatsapp: 'WhatsApp', mail: 'Mail' },
   skip: 'Skip to content',
@@ -11,7 +18,7 @@ const en = {
   langSwitchShort: 'ES',
   clockLabel: 'Local time in Medellín',
   hero: {
-    dialogTitle: 'Devil Kid Portfolio_2026',
+    dialogTitle: 'Devil Kid Portfolio_2027',
     dialogText: "Fashion, graphics, airbrush and 3D. If you're interested in starting a project, send me a message.",
     enter: 'Click to Enter.',
     whatsapp: 'WhatsApp.',
@@ -88,6 +95,13 @@ const es: typeof en = {
   metaDescription:
     'Devil Kid — Juan José Díaz. Diseñador de modas, diseñador gráfico, ilustrador y artista 3D de Bello, Colombia.',
   roles: ['Diseñador de Modas', 'Diseñador Gráfico', 'Ilustrador', 'Artista 3D'],
+  pageDescriptions: {
+    fashion: 'Diseño de moda de Devil Kid (Juan José Díaz): hoodies, camisetas, chaquetas, tenis, botas y bolsos de cuero para marcas como Lugó Lugó y Delirium.',
+    art: 'Láminas de ilustración estilo aerógrafo de Devil Kid: letras cromadas, diablos, vaqueros e iconografía Y2K.',
+    visuals: 'Visualizers musicales y piezas de motion de Devil Kid para artistas y marcas, 2024–2025.',
+    typography: 'Logotipos y lettering a medida de Devil Kid para marcas de ropa, equipos de esports y creadores, en cromo 3D.',
+    aboutme: 'Sobre Devil Kid (Juan José Díaz), diseñador multidisciplinario de Bello, Colombia: clientes, experiencia y contacto.',
+  },
   nav: { home: 'Inicio', fashion: 'Moda', art: 'Arte', visuals: 'Visuales', typography: 'Tipografía', aboutme: 'Sobre mí' },
   dock: { home: 'Inicio', fashion: 'Moda', art: 'Arte', visuals: 'Visuales', typography: 'Tipos', aboutme: 'Sobre mí', whatsapp: 'WhatsApp', mail: 'Correo' },
   skip: 'Saltar al contenido',
@@ -95,7 +109,7 @@ const es: typeof en = {
   langSwitchShort: 'EN',
   clockLabel: 'Hora local en Medellín',
   hero: {
-    dialogTitle: 'Devil Kid Portfolio_2026',
+    dialogTitle: 'Devil Kid Portfolio_2027',
     dialogText: 'Moda, gráfica, aerógrafo y 3D. Si te interesa iniciar un proyecto, envíame un mensaje.',
     enter: 'Clic para entrar.',
     whatsapp: 'WhatsApp.',

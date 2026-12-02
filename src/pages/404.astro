@@ -1,0 +1,48 @@
+---
+import Base from '../layouts/Base.astro';
+import Window from '../components/Window.astro';
+import { route } from '../lib/paths';
+---
+
+<Base lang="en" page="home" title="Not found" description="This page does not exist on Devil Kid's portfolio.">
+  <div class="stack lost">
+    <Window variant="aqua" title="Not found" heading="h1">
+      <div class="lost__body">
+        <span class="devil-gel lost__icon" aria-hidden="true"></span>
+        <div>
+          <p class="lost__title">The file could not be found.</p>
+          <p>It may have been moved or renamed. / La página no existe o se movió.</p>
+          <p class="lost__actions"><a class="gel gel--blue" href={route('en', 'fashion')}>Open portfolio.</a></p>
+        </div>
+      </div>
+    </Window>
+  </div>
+</Base>
+
+<style>
+  .lost {
+    max-width: 520px;
+    min-height: 60svh;
+    align-content: center;
+  }
+  .lost__body {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 16px;
+    padding: 18px 20px;
+    font-size: 12.5px;
+  }
+  .lost__icon {
+    width: 56px;
+  }
+  .lost__title {
+    margin: 0 0 4px;
+    font-weight: 700;
+  }
+  .lost__body p {
+    margin: 0 0 6px;
+  }
+  .lost__actions {
+    margin-top: 12px !important;
+  }
+</style>
