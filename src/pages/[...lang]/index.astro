@@ -272,6 +272,17 @@ const reel = pic('reel/poster');
     position: relative;
     z-index: 3;
     width: min(470px, 100%);
+    /* Draggable like a real window, by finger or cursor. */
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    cursor: grab;
+  }
+  :global(.hello.is-dragging) {
+    cursor: grabbing;
+  }
+  :global(.hello .gel) {
+    cursor: pointer;
   }
   .note {
     display: grid;
@@ -342,6 +353,64 @@ const reel = pic('reel/poster');
     };
     tick();
     setInterval(tick, 1000);
+  }
+
+  // The dialog can be dragged by finger or cursor and never leaves the screen.
+  // A real drag (more than a few pixels) does not count as a click on the button.
+  const hello = document.querySelector<HTMLElement>('.hello');
+  if (hello) {
+    const stage = hello.parentElement!;
+    let x = 0;
+    let y = 0;
+    let start: { id: number; px: number; py: number; x: number; y: number } | null = null;
+    let moved = false;
+    const place = (nx: number, ny: number) => {
+      const box = stage.getBoundingClientRect();
+      const win = hello.getBoundingClientRect();
+      // Resting position (no offset), to measure the bounds.
+      const left0 = win.left - x;
+      const top0 = win.top - y;
+      const pad = 8;
+      x = Math.min(Math.max(nx, box.left + pad - left0), box.right - pad - win.width - left0);
+      y = Math.min(Math.max(ny, box.top + pad - top0), box.bottom - pad - win.height - top0);
+      hello.style.translate = `${x}px ${y}px`;
+    };
+    hello.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0) return;
+      start = { id: e.pointerId, px: e.clientX, py: e.clientY, x, y };
+      moved = false;
+    });
+    window.addEventListener('pointermove', (e) => {
+      if (!start || e.pointerId !== start.id) return;
+      const dx = e.clientX - start.px;
+      const dy = e.clientY - start.py;
+      if (!moved && Math.hypot(dx, dy) < 5) return;
+      if (!moved) {
+        moved = true;
+        hello.classList.add('is-dragging');
+      }
+      place(start.x + dx, start.y + dy);
+    });
+    const end = (e: PointerEvent) => {
+      if (!start || e.pointerId !== start.id) return;
+      start = null;
+      hello.classList.remove('is-dragging');
+    };
+    window.addEventListener('pointerup', end);
+    window.addEventListener('pointercancel', end);
+    hello.addEventListener(
+      'click',
+      (e) => {
+        if (moved) {
+          e.preventDefault();
+          e.stopPropagation();
+          moved = false;
+        }
+      },
+      true,
+    );
+    // Keep it on screen when the viewport changes.
+    window.addEventListener('resize', () => place(x, y));
   }
 
   // Cover footage. The still frame paints first; the player is added once the
