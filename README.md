@@ -40,22 +40,17 @@ y referenciarlo en el archivo de datos.
 
 ## Despliegue
 
-GitHub Pages, con cada push a `main` (`.github/workflows/deploy.yml`).
+Producción: **Cloudflare Pages**, proyecto `devilkid-portfolio`, conectado a
+este repo. Cada push a `main` se construye y publica solo.
 
-- Mientras viva en `brayansstivens.github.io/devilkid-portfolio` es una copia de
-  revisión con `noindex`.
-- Con el dominio propio `www.devilkid.net` configurado en Pages, el mismo
-  workflow genera la versión indexable (canonical, sitemap y robots a www).
-- Pages no permite headers HTTP: la CSP y la Referrer-Policy van en `<meta>`.
-  `public/_headers` queda listo por si algún día se pone Cloudflare o Netlify
-  delante.
+- Build: `corepack enable && pnpm install --frozen-lockfile && pnpm build`,
+  salida `dist`.
+- Variables: `NODE_VERSION=24`, `SITE_URL=https://www.devilkid.net`,
+  `SKIP_DEPENDENCY_INSTALL=1`, `COREPACK_ENABLE_DOWNLOAD_PROMPT=0`.
+- `public/_headers` pone HSTS, CSP, X-Frame-Options, Permissions-Policy, etc.,
+  y `noindex` en `*.pages.dev` para que solo se indexe `www.devilkid.net`.
+- DNS en Cloudflare (nameservers de Cloudflare en Namecheap): `www` es dominio
+  propio del proyecto Pages y `devilkid.net` redirige a `https://www.devilkid.net`.
 
-DNS en Namecheap cuando termine la transferencia:
-
-| Tipo | Host | Valor |
-| --- | --- | --- |
-| CNAME | www | brayansstivens.github.io. |
-| A | @ | 185.199.108.153 |
-| A | @ | 185.199.109.153 |
-| A | @ | 185.199.110.153 |
-| A | @ | 185.199.111.153 |
+Copia de revisión: GitHub Pages en `brayansstivens.github.io/devilkid-portfolio`
+(`.github/workflows/deploy.yml`), siempre con `noindex`.
