@@ -83,7 +83,7 @@ export const pieces: Piece[] = [
   { title: 'Devil Shirt', category: 'tops', kind: 'sides', views: sides('devil-shirt-design-front-70c8c3.png', 'devil-shirt-design-back-70c8c3.png') },
   { title: 'White Dead Hoodie', category: 'outerwear', kind: 'sides', views: sides('16-8c940e.png', '162-8c8ef7.png') },
   { title: 'Texana 01', category: 'footwear', kind: 'single', views: [{ file: 'texana-1-08f09e.png', label: same('Texana 01') }] },
-  { title: 'Western Jacket', category: 'outerwear', kind: 'single', views: [{ file: 'western-jacket-back-73d191.png', label: back }] },
+  { title: 'Western Jacket', category: 'outerwear', kind: 'sides', views: sides('western-jacket-front-bc47d6.webp', 'western-jacket-back-609cad.webp') },
   {
     title: 'Bolso',
     category: 'more',
@@ -121,16 +121,10 @@ export const pieces: Piece[] = [
   { title: 'Graduation Tee', category: 'tops', kind: 'single', views: [{ file: '15-8c8ef7.png', label: front }] },
   { title: 'Flashback Hoodie', category: 'outerwear', kind: 'single', client: 'Flash Back', views: [{ file: 'flashback-345225.png', label: front }] },
   { title: 'DLRM Hoodie', category: 'outerwear', kind: 'single', client: 'Delirium', views: [{ file: 'dlrm-hoodie-345225.png', label: back }] },
-  {
-    title: 'DLRM Tee Series',
-    category: 'tops',
-    kind: 'series',
-    client: 'Delirium',
-    views: ['1-888848', '2-883dbb', '3-9d3aed', '4-d807a6', '5-e6aed5', '6-cf72fa', '7-8f2ad9', '8-c12df5'].map((f, i) => ({
-      file: `${f}.png`,
-      label: same(`0${i + 1}`),
-    })),
-  },
+  // Delirium tees, one card each so every design shows in the grid.
+  ...['1-888848.png', 'dlrm-tee-02-64a2c9.webp', 'dlrm-tee-03-5b347f.webp', 'dlrm-tee-04-47d30c.webp', 'dlrm-tee-05-f8d015.webp', 'dlrm-tee-06-0e40bc.webp', 'dlrm-tee-07-cb04e9.webp', 'dlrm-tee-08-be8342.webp'].map(
+    (file, i): Piece => ({ title: `DLRM Tee 0${i + 1}`, category: 'tops', kind: 'single', client: 'Delirium', views: [{ file, label: front }] }),
+  ),
   { title: 'Donda Hoodie', category: 'outerwear', kind: 'sides', views: sides('donda-hoodie-front-035624.png', 'donda-hoodie-back-0549b4.png') },
   { title: 'Wonderful World Tee', category: 'tops', kind: 'single', views: [{ file: '9-b82112.png', label: front }] },
   { title: 'Get Rich or Die Trying I', category: 'tops', kind: 'single', views: [{ file: '10-1d646c.png', label: front }] },

@@ -1570,5 +1570,104 @@
    768
   ],
   "alpha": true
+ },
+ "fashion/dlrm-tee-03-5b347f.webp": {
+  "src": "media/fashion/dlrm-tee-03-5b347f",
+  "w": 3936,
+  "h": 3433,
+  "sizes": [
+   480,
+   960,
+   1600
+  ],
+  "alpha": true
+ },
+ "fashion/dlrm-tee-04-47d30c.webp": {
+  "src": "media/fashion/dlrm-tee-04-47d30c",
+  "w": 3938,
+  "h": 3435,
+  "sizes": [
+   480,
+   960,
+   1600
+  ],
+  "alpha": true
+ },
+ "fashion/dlrm-tee-02-64a2c9.webp": {
+  "src": "media/fashion/dlrm-tee-02-64a2c9",
+  "w": 3936,
+  "h": 3433,
+  "sizes": [
+   480,
+   960,
+   1600
+  ],
+  "alpha": true
+ },
+ "fashion/dlrm-tee-05-f8d015.webp": {
+  "src": "media/fashion/dlrm-tee-05-f8d015",
+  "w": 3950,
+  "h": 3447,
+  "sizes": [
+   480,
+   960,
+   1600
+  ],
+  "alpha": true
+ },
+ "fashion/dlrm-tee-06-0e40bc.webp": {
+  "src": "media/fashion/dlrm-tee-06-0e40bc",
+  "w": 3954,
+  "h": 3451,
+  "sizes": [
+   480,
+   960,
+   1600
+  ],
+  "alpha": true
+ },
+ "fashion/dlrm-tee-07-cb04e9.webp": {
+  "src": "media/fashion/dlrm-tee-07-cb04e9",
+  "w": 3966,
+  "h": 3461,
+  "sizes": [
+   480,
+   960,
+   1600
+  ],
+  "alpha": true
+ },
+ "fashion/dlrm-tee-08-be8342.webp": {
+  "src": "media/fashion/dlrm-tee-08-be8342",
+  "w": 3966,
+  "h": 3461,
+  "sizes": [
+   480,
+   960,
+   1600
+  ],
+  "alpha": true
+ },
+ "fashion/western-jacket-front-bc47d6.webp": {
+  "src": "media/fashion/western-jacket-front-bc47d6",
+  "w": 4000,
+  "h": 4000,
+  "sizes": [
+   480,
+   960,
+   1600
+  ],
+  "alpha": true
+ },
+ "fashion/western-jacket-back-609cad.webp": {
+  "src": "media/fashion/western-jacket-back-609cad",
+  "w": 4000,
+  "h": 4000,
+  "sizes": [
+   480,
+   960,
+   1600
+  ],
+  "alpha": true
  }
 }
