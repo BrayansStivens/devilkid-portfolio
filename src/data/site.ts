@@ -2,7 +2,7 @@ export const site = {
   name: 'Devil Kid',
   person: 'Juan José Díaz',
   roles: ['Fashion Designer', 'Graphic Designer', 'Illustrator', '3D Artist'],
-  location: 'Bello, Antioquia — Colombia',
+  location: 'Colombia',
   email: 'jdiazosorio31@gmail.com',
   whatsapp: '573246870016',
   whatsappDisplay: '+57 324 687 0016',
