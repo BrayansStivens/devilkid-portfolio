@@ -1669,5 +1669,71 @@
    1600
   ],
   "alpha": true
+ },
+ "fashion/ipod-bag-red-11bef7.webp": {
+  "src": "media/fashion/ipod-bag-red-11bef7",
+  "w": 5000,
+  "h": 5000,
+  "sizes": [
+   480,
+   960,
+   1600
+  ],
+  "alpha": false
+ },
+ "fashion/ipod-bag-purple-778ea5.webp": {
+  "src": "media/fashion/ipod-bag-purple-778ea5",
+  "w": 5000,
+  "h": 5000,
+  "sizes": [
+   480,
+   960,
+   1600
+  ],
+  "alpha": false
+ },
+ "fashion/ipod-bag-yellow-206e53.webp": {
+  "src": "media/fashion/ipod-bag-yellow-206e53",
+  "w": 5000,
+  "h": 5000,
+  "sizes": [
+   480,
+   960,
+   1600
+  ],
+  "alpha": false
+ },
+ "fashion/ipod-bag-pink-df2ef8.webp": {
+  "src": "media/fashion/ipod-bag-pink-df2ef8",
+  "w": 5000,
+  "h": 5000,
+  "sizes": [
+   480,
+   960,
+   1600
+  ],
+  "alpha": false
+ },
+ "fashion/ipod-bag-blue-34c1eb.webp": {
+  "src": "media/fashion/ipod-bag-blue-34c1eb",
+  "w": 5000,
+  "h": 5000,
+  "sizes": [
+   480,
+   960,
+   1600
+  ],
+  "alpha": false
+ },
+ "fashion/ipod-bag-green-c15ed8.webp": {
+  "src": "media/fashion/ipod-bag-green-c15ed8",
+  "w": 5000,
+  "h": 5000,
+  "sizes": [
+   480,
+   960,
+   1600
+  ],
+  "alpha": false
  }
 }
