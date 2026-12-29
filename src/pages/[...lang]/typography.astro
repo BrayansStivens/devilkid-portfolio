@@ -11,7 +11,7 @@ export const getStaticPaths = langPaths;
 const { lang } = Astro.props as { lang: Lang };
 const s = t(lang);
 
-const START = 16;
+const START = 0;
 const finishes: (Exclude<Finish, 'onyx'> | 'ink')[] = ['chrome', 'gray', 'gold', 'candy', 'ink'];
 const tiles = marks.map((m, i) => {
   const p = pic(`typography/${m.file}`);

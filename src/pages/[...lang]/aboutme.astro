@@ -84,8 +84,8 @@ const intro = lang === 'es' ? 'Hola Devil Kid, soy {name}.' : "Hi Devil Kid, I'm
           <textarea id="mail-body" name="message" rows="6" placeholder={a.messagePlaceholder} required></textarea>
         </p>
         <p class="mail__actions">
-          <button class="gel" type="submit" name="via" value="mail">{a.sendMail}</button>
-          <button class="gel gel--blue" type="submit" name="via" value="wa">{a.sendWa}</button>
+          <button class="gel gel--idle" type="submit" name="via" value="mail">{a.sendMail}</button>
+          <button class="gel gel--blue gel--idle" type="submit" name="via" value="wa">{a.sendWa}</button>
         </p>
       </form>
     </Window>

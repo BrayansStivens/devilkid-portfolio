@@ -635,6 +635,35 @@ textarea {
     0 2px 3px rgba(0, 0, 0, 0.4),
     inset 0 -2px 4px rgba(200, 255, 210, 0.9);
 }
+/* Idle gel: looks switched off until the pointer is over it, it has keyboard
+   focus or it is being pressed (the press is the touch-screen equivalent). */
+.gel--idle {
+  animation: none;
+  filter: saturate(0) brightness(0.78) contrast(0.92);
+  transition: filter 0.18s ease;
+}
+.gel--idle::before {
+  opacity: 0.45;
+  transition: opacity 0.18s ease;
+}
+.gel--idle:hover,
+.gel--idle:focus-visible {
+  filter: brightness(1.06);
+}
+.gel--idle.gel--blue:hover,
+.gel--idle.gel--blue:focus-visible {
+  animation: gel-pulse 1.1s ease-in-out infinite alternate;
+}
+.gel--idle:hover::before,
+.gel--idle:focus-visible::before,
+.gel--idle:active::before {
+  opacity: 1;
+}
+.gel--idle:active {
+  animation: none;
+  filter: brightness(0.9) saturate(1.2);
+  transition-duration: 0s;
+}
 .gel--lg {
   min-height: 34px;
   padding-inline: 24px;
