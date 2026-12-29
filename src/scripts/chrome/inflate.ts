@@ -248,8 +248,8 @@ export function inflate(img: CanvasImageSource & { width: number; height: number
   const normals = geometry.getAttribute('normal');
   const high: number[] = [];
   for (let v = 0; v < nFront; v++) if (!onRim[v] && pos[v * 3 + 2] >= peak * 0.6) high.push(v);
-  const minGap = 0.1;
-  for (let k = 0; k < high.length && k < 4000 && anchors.length < 26; k++) {
+  const minGap = 0.16;
+  for (let k = 0; k < high.length && k < 4000 && anchors.length < 14; k++) {
     const v = high[(k * 7919) % high.length];
     const p = new Vector3(pos[v * 3], pos[v * 3 + 1], pos[v * 3 + 2]);
     if (anchors.some((a) => a.position.distanceTo(p) < minGap)) continue;

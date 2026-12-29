@@ -490,14 +490,14 @@ export class ChromeStage {
       let hit = 0;
       if (n.dot(view) > 0.08) {
         const r = this.tmpR.copy(view).negate().reflect(n);
-        for (const light of GLINT_LIGHTS) hit = Math.max(hit, Math.pow(Math.max(r.dot(light), 0), 16));
+        for (const light of GLINT_LIGHTS) hit = Math.max(hit, Math.pow(Math.max(r.dot(light), 0), 20));
       }
       const twinkle = 0.75 + 0.25 * Math.sin(this.clock * 3.1 + g.phase);
       const goal = hit * twinkle;
       g.level += (goal - g.level) * Math.min(1, dt * 9);
-      const s = 0.02 + g.level * 0.26;
+      const s = 0.018 + g.level * 0.2;
       g.sprite.scale.setScalar(s);
-      g.sprite.material.opacity = Math.min(1, g.level * 1.6);
+      g.sprite.material.opacity = Math.min(0.9, g.level * 1.3);
       g.sprite.material.rotation = g.phase + this.clock * 0.2;
     }
   }
